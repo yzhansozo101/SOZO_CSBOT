@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Slack Lab | {{ app_name }}{% endblock %}
+{% block body_class %}page-slack-lab{% endblock %}
+{% block content %}
+<section class="lab-layout">
+  <aside class="lab-rail">
+    <p class="eyebrow">Slack Testing Guide</p>
+    <h1>Exercise the sandbox with seeded Slack identities.</h1>
+    <p class="lede">
+      Use the demo personas below to test how the sandbox should behave once Slack event handling lands.
+      This page stays intentionally separate from the main discovery flow.
+    </p>
+    <div class="lab-note">
+      <h2>What to look for</h2>
+      <ul class="bullet-list">
+        <li>Stable identity mapping.</li>
+        <li>Scenario context grounded in the linked booking.</li>
+        <li>Clear support tone with no fake backend details.</li>
+      </ul>
+    </div>
+  </aside>
+
+  <section class="lab-panels">
+    {% for row in guest_scenarios %}
+    <article class="lab-card">
+      <div class="card-kicker">{{ row.slack_identity }}</div>
+      <h2>{{ row.guest_name }}</h2>
+      <p>{{ row.listing_title }}</p>
+      <p class="muted">{{ row.scenario_title }}</p>
+      <dl class="listing-meta compact">
+        <div>
+          <dt>Booking</dt>
+          <dd>{{ row.booking_status }} / {{ row.stay_stage }}</dd>
+        </div>
+      </dl>
+    </article>
+    {% endfor %}
+  </section>
+</section>
+{% endblock %}

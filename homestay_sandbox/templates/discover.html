@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Discover | {{ app_name }}{% endblock %}
+{% block body_class %}page-discover{% endblock %}
+{% block content %}
+<section class="hero hero-discover">
+  <div class="hero-copy">
+    <p class="eyebrow">Browse the sandbox inventory</p>
+    <h1>Three moods, seven listings, one demo-first support flow.</h1>
+    <p class="lede">
+      Scan the inventory by category, city, and price before opening a listing detail page to inspect
+      policies, active bookings, incidents, and scenario scripts.
+    </p>
+  </div>
+  <div class="hero-metrics">
+    <article>
+      <span class="metric-value">{{ listings | length }}</span>
+      <span class="metric-label">Listings seeded</span>
+    </article>
+    {% for category, count in category_counts.items() %}
+    <article>
+      <span class="metric-value">{{ count }}</span>
+      <span class="metric-label">{{ category }}</span>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>Listing gallery</h2>
+    <p>Intentional mix of city, scenic, and family stays for support demos.</p>
+  </div>
+
+  <div class="listing-grid">
+    {% for listing in listings %}
+    <article class="listing-card">
+      <a class="listing-card-link" href="/listing/{{ listing.id }}">
+        <div class="listing-card-media">
+          {% if listing.cover_image %}
+          <img src="{{ listing.cover_image }}" alt="{{ listing.title }}" />
+          {% else %}
+          <div class="listing-placeholder"></div>
+          {% endif %}
+        </div>
+        <div class="listing-card-body">
+          <div class="pill-row">
+            <span class="pill">{{ listing.category }}</span>
+            <span class="pill">{{ listing.city }}</span>
+          </div>
+          <h3>{{ listing.title }}</h3>
+          <p>{{ listing.summary }}</p>
+          <dl class="listing-meta">
+            <div>
+              <dt>Room types</dt>
+              <dd>{{ listing.room_type_count }}</dd>
+            </div>
+            <div>
+              <dt>From</dt>
+              <dd>{% if listing.lowest_nightly_price_cents %}{{ listing.lowest_nightly_price_cents | rmb }}{% else %}TBD{% endif %}</dd>
+            </div>
+          </dl>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }} | {{ app_name }}{% endblock %}
+{% block body_class %}page-listing-detail{% endblock %}
+{% block content %}
+<section class="hero hero-detail">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ listing.category }} / {{ listing.city }}</p>
+    <h1>{{ listing.title }}</h1>
+    <p class="lede">{{ listing.summary }}</p>
+    <div class="pill-row">
+      {% for tag in listing.tags %}
+      <span class="pill pill-soft">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="hero-aside">
+    <div class="hero-image">
+      {% if listing.cover_image %}
+      <img src="{{ listing.cover_image }}" alt="{{ listing.title }}" />
+      {% endif %}
+    </div>
+    <dl class="listing-meta stacked">
+      <div>
+        <dt>Geo summary</dt>
+        <dd>{{ listing.geo_summary }}</dd>
+      </div>
+      <div>
+        <dt>Check-in</dt>
+        <dd>{{ listing.policy.check_in_time }}</dd>
+      </div>
+      <div>
+        <dt>Check-out</dt>
+        <dd>{{ listing.policy.check_out_time }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <nav class="detail-tabs" aria-label="Listing sections">
+    <a href="#overview">Overview</a>
+    <a href="#rooms">Rooms & Pricing</a>
+    <a href="#policies">Policies</a>
+    <a href="#bookings">Test Bookings</a>
+    <a href="#scenarios">Scenario Scripts</a>
+  </nav>
+</section>
+
+<section class="section detail-section" id="overview">
+  <div class="section-heading">
+    <h2>Overview</h2>
+    <p>Snapshot view for support agents and demo reviewers.</p>
+  </div>
+  <div class="detail-card-grid">
+    <article class="info-card">
+      <h3>Gallery</h3>
+      <div class="thumb-row">
+        {% for image in listing.gallery_images %}
+        <img src="{{ image }}" alt="{{ listing.title }} gallery image" />
+        {% endfor %}
+      </div>
+    </article>
+    <article class="info-card">
+      <h3>Inventory notes</h3>
+      <p>{{ listing.geo_summary }}</p>
+      <p class="muted">This page uses the same seeded facts as the Slack Lab route.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section detail-section" id="rooms">
+  <div class="section-heading">
+    <h2>Rooms & Pricing</h2>
+    <p>Visible room mix and current price bands.</p>
+  </div>
+  <div class="stack-grid">
+    {% for room in listing.room_types %}
+    <article class="info-card">
+      <div class="card-kicker">{{ room.inventory_status }}</div>
+      <h3>{{ room.name }}</h3>
+      <p>{{ room.bed_configuration }}</p>
+      <dl class="listing-meta compact">
+        <div>
+          <dt>Occupancy</dt>
+          <dd>{{ room.occupancy }}</dd>
+        </div>
+        <div>
+          <dt>Nightly rate</dt>
+          <dd>{{ room.nightly_price_cents | rmb }}</dd>
+        </div>
+      </dl>
+      <ul class="bullet-list">
+        {% for amenity in room.amenities %}
+        <li>{{ amenity }}</li>
+        {% endfor %}
+      </ul>
+      {% if room.feature_notes %}
+      <p class="muted">{{ room.feature_notes }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section detail-section" id="policies">
+  <div class="section-heading">
+    <h2>Policies</h2>
+    <p>Rules surfaced as they appear in the demo data.</p>
+  </div>
+  <div class="policy-grid">
+    <article class="info-card">
+      <h3>Check-in / out</h3>
+      <p>{{ listing.policy.check_in_time }} check-in, {{ listing.policy.check_out_time }} check-out.</p>
+      <p>{{ listing.policy.early_check_in_rule }}</p>
+    </article>
+    <article class="info-card">
+      <h3>Billing</h3>
+      <p>{{ listing.policy.invoice_rule }}</p>
+      <p>{{ listing.policy.deposit_rule }}</p>
+    </article>
+    <article class="info-card">
+      <h3>Stay rules</h3>
+      <p>{{ listing.policy.pet_rule }}</p>
+      <p>{{ listing.policy.quiet_hours }}</p>
+    </article>
+    <article class="info-card">
+      <h3>Guest comfort</h3>
+      <p>{{ listing.policy.breakfast_rule }}</p>
+      <p>{{ listing.policy.parking_rule }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="section detail-section" id="bookings">
+  <div class="section-heading">
+    <h2>Test Bookings</h2>
+    <p>Seeded bookings provide concrete support cases for the demo.</p>
+  </div>
+  <div class="stack-grid">
+    {% for booking in listing.bookings %}
+    <article class="info-card">
+      <div class="card-kicker">{{ booking.stay_stage }} / {{ booking.booking_status }}</div>
+      <h3>{{ booking.guest_display_name }}</h3>
+      <p>{{ booking.stay_start_date }} → {{ booking.stay_end_date }}</p>
+      <p>{{ booking.room_type_name }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section detail-section" id="scenarios">
+  <div class="section-heading">
+    <h2>Scenario Scripts</h2>
+    <p>Prompt examples and expected behavior anchored to the seeded graph.</p>
+  </div>
+  <div class="stack-grid">
+    {% for scenario in listing.scenarios %}
+    <article class="scenario-card">
+      <div class="card-kicker">{{ scenario.stage }} / {{ scenario.guest_display_name }}</div>
+      <h3>{{ scenario.title }}</h3>
+      <div class="scenario-columns">
+        <div>
+          <h4>Prompt examples</h4>
+          <ul class="bullet-list">
+            {% for prompt in scenario.prompt_examples %}
+            <li>{{ prompt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h4>Known facts</h4>
+          <ul class="bullet-list">
+            {% for fact in scenario.known_facts %}
+            <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="scenario-outcome">{{ scenario.expected_behavior }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section detail-section" id="incidents">
+  <div class="section-heading">
+    <h2>Incidents</h2>
+    <p>Operational notes that keep the demo grounded.</p>
+  </div>
+  <div class="stack-grid">
+    {% for incident in listing.incidents %}
+    <article class="info-card">
+      <div class="card-kicker">{{ incident.status }} / {{ incident.severity }}</div>
+      <h3>{{ incident.type }}</h3>
+      <p>{{ incident.detail_summary }}</p>
+      {% if incident.operational_action %}
+      <p class="muted">{{ incident.operational_action }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

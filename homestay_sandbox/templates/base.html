@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <span class="brand-mark">HS</span>
+          <div>
+            <p class="brand-eyebrow">Local demo sandbox</p>
+            <a class="brand-name" href="/discover">{{ app_name }}</a>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/discover" class="{% if request.url.path == '/discover' or request.url.path == '/' %}is-active{% endif %}">Discover</a>
+          <a href="/slack-lab" class="{% if request.url.path == '/slack-lab' %}is-active{% endif %}">Slack Lab</a>
+        </nav>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>
