@@ -1,5 +1,7 @@
 from homestay_sandbox.services.reply_engine import ReplyEngine, build_reply_input
 from homestay_sandbox.services.scenario_service import ScenarioService
+from homestay_sandbox.database import initialize_database
+from homestay_sandbox.repositories import SandboxRepository
 
 
 class FakeReplyClient:
@@ -124,6 +126,18 @@ def test_reply_input_contains_visible_operational_facts():
     assert "urgent_checkin_support" in payload
 
 
+def test_reply_input_includes_incident_summary_when_present():
+    payload = build_reply_input(
+        guest_name="Zhang Lin",
+        listing_title="Central Line Studio Loft",
+        scenario_title="Door code not issued before arrival",
+        known_facts=["Booking is paid"],
+        incident_summary="Guest has arrived and still has no access code.",
+    )
+
+    assert "Incident: Guest has arrived and still has no access code." in payload
+
+
 def test_reply_engine_falls_back_when_openai_call_fails():
     engine = ReplyEngine(
         api_key="test-api-key",
@@ -148,3 +162,47 @@ def test_reply_engine_falls_back_when_openai_call_fails():
     assert "Central Line Studio Loft" in reply
     assert "urgent check-in support" in reply.lower()
     assert "Door code has not been generated" in reply
+
+
+def test_repository_returns_scenario_matching_booking_stage(tmp_path):
+    db_path = tmp_path / "sandbox.db"
+    initialize_database(db_path)
+    repository = SandboxRepository(db_path)
+
+    scenario = repository.get_active_scenario_by_slack_identity("U-GUEST-LIHAO")
+
+    assert scenario is not None
+    assert scenario["booking_stage"] == "in_stay"
+    assert scenario["stage"] == "in_stay"
+    assert scenario["title"] == "Guest reports weak Wi-Fi in the work area"
+
+
+def test_slack_lab_rows_use_the_booking_stage_aligned_scenario(tmp_path):
+    db_path = tmp_path / "sandbox.db"
+    initialize_database(db_path)
+    repository = SandboxRepository(db_path)
+
+    rows = repository.list_slack_lab_rows()
+    row = next(item for item in rows if item["slack_identity"] == "U-GUEST-LIHAO")
+
+    assert row["stay_stage"] == "in_stay"
+    assert row["scenario_title"] == "Guest reports weak Wi-Fi in the work area"
+
+
+def test_reply_engine_fallback_preserves_incident_summary():
+    engine = ReplyEngine(
+        api_key="test-api-key",
+        model="gpt-test",
+        client=FakeReplyClient(),
+    )
+    prompt = build_reply_input(
+        guest_name="Zhang Lin",
+        listing_title="Central Line Studio Loft",
+        scenario_title="Door code not issued before arrival",
+        known_facts=["Booking is paid"],
+        incident_summary="Guest has arrived and still has no access code.",
+    )
+
+    reply = engine.generate_reply(prompt)
+
+    assert "Guest has arrived and still has no access code." in reply

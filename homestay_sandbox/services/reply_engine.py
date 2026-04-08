@@ -94,6 +94,8 @@ class ReplyEngine:
             "Hello {0}, I have checked the context for {1}.".format(guest_name, listing_title),
             "The current issue is {0}.".format(scenario_title),
         ]
+        if parsed.get("incident_summary"):
+            reply_parts.append("Incident details: {0}.".format(parsed["incident_summary"]))
         if action.get("action_type") == "urgent_checkin_support":
             reply_parts.append(
                 "I have escalated this to urgent check-in support and will keep you updated within 5 minutes."
@@ -116,6 +118,7 @@ class ReplyEngine:
         scenario_title = None
         known_facts = []
         planned_action = {}
+        incident_summary = None
         in_known_facts = False
         in_planned_action = False
 
@@ -147,6 +150,7 @@ class ReplyEngine:
                 in_planned_action = True
                 continue
             if line.startswith("Incident: "):
+                incident_summary = line[len("Incident: ") :]
                 in_known_facts = False
                 in_planned_action = False
                 continue
@@ -176,6 +180,7 @@ class ReplyEngine:
             "scenario_title": scenario_title,
             "known_facts": known_facts,
             "planned_action": planned_action,
+            "incident_summary": incident_summary,
         }
 
     def _split_action_line(self, text):

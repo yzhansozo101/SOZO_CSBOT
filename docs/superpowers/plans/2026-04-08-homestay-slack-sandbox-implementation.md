@@ -1,6 +1,6 @@
 # Homestay Slack Sandbox Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build a local demo-first homestay customer-service sandbox with a polished web experience, scenario-driven fake platform data, AI-powered reply generation, and a separate Slack testing flow.
 
@@ -92,7 +92,7 @@ Keep responsibilities strict:
 - Create: `docs/database-schema.md`
 - Create: `docs/api-standards.md`
 
-- [ ] **Step 1: Write `docs/architecture.md`**
+- [x] **Step 1: Write `docs/architecture.md`**
 
 Document:
 
@@ -105,7 +105,7 @@ Document:
 - test layering
 - mandatory TDD workflow
 
-- [ ] **Step 2: Write `docs/database-schema.md`**
+- [x] **Step 2: Write `docs/database-schema.md`**
 
 Document:
 
@@ -118,7 +118,7 @@ Document:
 - seed data rules
 - migration strategy
 
-- [ ] **Step 3: Write `docs/api-standards.md`**
+- [x] **Step 3: Write `docs/api-standards.md`**
 
 Document:
 
@@ -132,7 +132,7 @@ Document:
 - API-level test requirements
 - mandatory TDD workflow
 
-- [ ] **Step 4: Review the 3 docs against the implementation plan**
+- [x] **Step 4: Review the 3 docs against the implementation plan**
 
 Check:
 
@@ -143,7 +143,7 @@ Check:
 - JSON endpoints use a consistent error envelope and `X-Trace-Id`
 - Slack event handling includes deduplication and replay-safe processing
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/architecture.md docs/database-schema.md docs/api-standards.md docs/superpowers/plans/2026-04-08-homestay-slack-sandbox-implementation.md
@@ -160,7 +160,7 @@ git commit -m "docs: define sandbox engineering standards"
 - Modify: `.gitignore`
 - Test: `tests/test_web_routes.py`
 
-- [ ] **Step 1: Write the failing route smoke test**
+- [x] **Step 1: Write the failing route smoke test**
 
 ```python
 from fastapi.testclient import TestClient
@@ -177,12 +177,12 @@ def test_discover_route_returns_success():
     assert "Homestay Support Sandbox" in response.text
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_web_routes.py::test_discover_route_returns_success -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'homestay_sandbox'`
 
-- [ ] **Step 3: Write the minimal package and app bootstrap**
+- [x] **Step 3: Write the minimal package and app bootstrap**
 
 ```toml
 [project]
@@ -250,12 +250,12 @@ __pycache__/
 homestay_sandbox.db
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_web_routes.py::test_discover_route_returns_success -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add pyproject.toml .gitignore homestay_sandbox/__init__.py homestay_sandbox/config.py homestay_sandbox/app.py tests/test_web_routes.py
@@ -275,7 +275,7 @@ git commit -m "feat: bootstrap homestay sandbox app"
 - Create: `homestay_sandbox/data/seed_scenarios.json`
 - Test: `tests/test_repository_seed.py`
 
-- [ ] **Step 1: Write the failing repository test**
+- [x] **Step 1: Write the failing repository test**
 
 ```python
 from homestay_sandbox.database import initialize_database
@@ -295,12 +295,12 @@ def test_seeded_repository_returns_mixed_style_listings(tmp_path):
     assert any(listing["category"] == "family-suite" for listing in listings)
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_repository_seed.py::test_seeded_repository_returns_mixed_style_listings -v`
 Expected: FAIL with `ImportError` or `AttributeError` for missing database and repository functions
 
-- [ ] **Step 3: Create schema, seed loader, and repository**
+- [x] **Step 3: Create schema, seed loader, and repository**
 
 ```python
 # homestay_sandbox/database.py
@@ -437,12 +437,12 @@ Also create:
 
 Ensure every listing has at least 2 scenarios and every Slack test identity maps to exactly 1 active booking.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_repository_seed.py::test_seeded_repository_returns_mixed_style_listings -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add homestay_sandbox/database.py homestay_sandbox/models.py homestay_sandbox/repositories.py homestay_sandbox/data/seed_listings.json homestay_sandbox/data/seed_guests.json homestay_sandbox/data/seed_bookings.json homestay_sandbox/data/seed_incidents.json homestay_sandbox/data/seed_scenarios.json tests/test_repository_seed.py
@@ -460,7 +460,7 @@ git commit -m "feat: add seeded homestay sandbox data"
 - Create: `homestay_sandbox/static/styles.css`
 - Test: `tests/test_web_routes.py`
 
-- [ ] **Step 1: Extend the failing route tests**
+- [x] **Step 1: Extend the failing route tests**
 
 ```python
 from fastapi.testclient import TestClient
@@ -487,12 +487,12 @@ def test_slack_lab_is_available_on_separate_route():
     assert "Slack Testing Guide" in response.text
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `pytest tests/test_web_routes.py -v`
 Expected: FAIL with `404 != 200` for `/listing/listing-city-001` and `/slack-lab`
 
-- [ ] **Step 3: Implement templated discover, listing, and Slack Lab pages**
+- [x] **Step 3: Implement templated discover, listing, and Slack Lab pages**
 
 ```python
 # homestay_sandbox/app.py
@@ -593,12 +593,12 @@ def create_app() -> FastAPI:
 
 Write `styles.css` with a demo-first visual direction: warm neutrals, editorial typography, card-based listing gallery, and a visibly distinct Slack Lab layout.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `pytest tests/test_web_routes.py -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add homestay_sandbox/app.py homestay_sandbox/templates/base.html homestay_sandbox/templates/discover.html homestay_sandbox/templates/listing_detail.html homestay_sandbox/templates/slack_lab.html homestay_sandbox/static/styles.css tests/test_web_routes.py
@@ -614,7 +614,7 @@ git commit -m "feat: add homestay demo web routes"
 - Test: `tests/test_action_simulator.py`
 - Test: `tests/test_reply_engine.py`
 
-- [ ] **Step 1: Write the failing action and reply tests**
+- [x] **Step 1: Write the failing action and reply tests**
 
 ```python
 from homestay_sandbox.services.action_simulator import ActionSimulator
@@ -645,12 +645,12 @@ def test_reply_input_contains_visible_operational_facts():
     assert "Door code has not been generated" in payload
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `pytest tests/test_action_simulator.py tests/test_reply_engine.py -v`
 Expected: FAIL with missing modules or functions
 
-- [ ] **Step 3: Implement scenario service, simulator, and reply engine**
+- [x] **Step 3: Implement scenario service, simulator, and reply engine**
 
 ```python
 # homestay_sandbox/services/action_simulator.py
@@ -731,12 +731,12 @@ class ScenarioService:
         return {**scenario, "planned_action": action}
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `pytest tests/test_action_simulator.py tests/test_reply_engine.py -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add homestay_sandbox/services/scenario_service.py homestay_sandbox/services/action_simulator.py homestay_sandbox/services/reply_engine.py tests/test_action_simulator.py tests/test_reply_engine.py
@@ -750,7 +750,7 @@ git commit -m "feat: add scenario resolution and ai reply engine"
 - Modify: `homestay_sandbox/app.py`
 - Test: `tests/test_slack_service.py`
 
-- [ ] **Step 1: Write the failing Slack service test**
+- [x] **Step 1: Write the failing Slack service test**
 
 ```python
 from homestay_sandbox.services.slack_service import SlackMessageHandler
@@ -783,12 +783,12 @@ def test_slack_message_handler_returns_grounded_reply():
     assert "urgent" in reply.lower()
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pytest tests/test_slack_service.py::test_slack_message_handler_returns_grounded_reply -v`
 Expected: FAIL with missing module or class
 
-- [ ] **Step 3: Implement Slack message handling and route wiring**
+- [x] **Step 3: Implement Slack message handling and route wiring**
 
 ```python
 # homestay_sandbox/services/slack_service.py
@@ -842,12 +842,12 @@ def mount_slack(app: FastAPI, settings, scenario_service, reply_engine) -> None:
         return await slack_handler.handle(request)
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pytest tests/test_slack_service.py::test_slack_message_handler_returns_grounded_reply -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add homestay_sandbox/services/slack_service.py homestay_sandbox/app.py tests/test_slack_service.py
@@ -863,7 +863,7 @@ git commit -m "feat: connect slack messages to sandbox flow"
 - Modify: `tests/test_reply_engine.py`
 - Test: full suite
 
-- [ ] **Step 1: Write the missing integration tests**
+- [x] **Step 1: Write the missing integration tests**
 
 ```python
 def test_listing_detail_contains_test_bookings_and_policies():
@@ -885,12 +885,12 @@ def test_slack_lab_shows_recommended_prompts():
     assert "Recommended prompts" in response.text
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `pytest tests/test_web_routes.py -v`
 Expected: FAIL until templates surface policy, booking, and prompt guidance sections
 
-- [ ] **Step 3: Complete polish and usage docs**
+- [x] **Step 3: Complete polish and usage docs**
 
 ```markdown
 # README.md
@@ -918,12 +918,12 @@ Expected: FAIL until templates surface policy, booking, and prompt guidance sect
 
 Add a startup path in `app.py` that initializes the database once and ensures `/discover` is the documented landing page.
 
-- [ ] **Step 4: Run the full test suite**
+- [x] **Step 4: Run the full test suite**
 
 Run: `pytest -v`
 Expected: PASS for repository, web, action, reply, and Slack service tests
 
-- [ ] **Step 5: Smoke-test the app manually**
+- [x] **Step 5: Smoke-test the app manually**
 
 Run: `uvicorn homestay_sandbox.app:create_app --factory --reload`
 Expected:
@@ -931,7 +931,7 @@ Expected:
 - `/listing/listing-city-001` shows scenario scripts inside the listing detail page
 - `/slack-lab` renders as a separate testing URL
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add README.md homestay_sandbox/app.py tests/test_web_routes.py tests/test_reply_engine.py

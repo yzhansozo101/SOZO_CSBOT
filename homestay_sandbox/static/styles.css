@@ -475,6 +475,24 @@ img {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.lab-note h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.02rem;
+}
+
+.lab-note .bullet-list {
+  margin-top: 0.65rem;
+}
+
+.lab-fallback {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(159, 86, 47, 0.08);
+  color: var(--muted);
+  font-style: italic;
+}
+
 .lab-panels {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

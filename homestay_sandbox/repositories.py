@@ -163,7 +163,16 @@ class SandboxRepository:
                     l.id AS listing_id,
                     l.title AS listing_title,
                     b.stay_stage,
-                    b.booking_status
+                    b.booking_status,
+                    (
+                        SELECT s.title
+                        FROM scenarios AS s
+                        WHERE s.guest_id = g.id
+                            AND s.booking_id = b.id
+                            AND s.stage = b.stay_stage
+                        ORDER BY s.id
+                        LIMIT 1
+                    ) AS scenario_title
                 FROM guests AS g
                 JOIN bookings AS b ON b.guest_id = g.id
                 JOIN listings AS l ON l.id = b.listing_id
@@ -171,19 +180,6 @@ class SandboxRepository:
                 ORDER BY g.display_name
                 """
             ).fetchall()
-            scenarios = connection.execute(
-                """
-                SELECT
-                    s.guest_id,
-                    s.title
-                FROM scenarios AS s
-                ORDER BY s.stage, s.id
-                """
-            ).fetchall()
-
-        primary_scenario_by_guest = {}
-        for scenario in scenarios:
-            primary_scenario_by_guest.setdefault(scenario["guest_id"], scenario["title"])
 
         result = []
         for row in rows:
@@ -197,7 +193,7 @@ class SandboxRepository:
                     "listing_title": row["listing_title"],
                     "stay_stage": row["stay_stage"],
                     "booking_status": row["booking_status"],
-                    "scenario_title": primary_scenario_by_guest.get(row["guest_id"]),
+                    "scenario_title": row["scenario_title"],
                 }
             )
         return result
@@ -217,6 +213,7 @@ class SandboxRepository:
                 JOIN bookings AS b ON b.id = s.booking_id
                 JOIN listings AS l ON l.id = s.listing_id
                 WHERE g.slack_identity = ?
+                    AND s.stage = b.stay_stage
                 ORDER BY s.stage, s.id
                 LIMIT 1
                 """,
@@ -246,4 +243,3 @@ class SandboxRepository:
 
     def _row_to_dict(self, row):
         return dict(row)
-

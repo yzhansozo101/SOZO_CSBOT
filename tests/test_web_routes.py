@@ -10,8 +10,8 @@ def build_client(tmp_path, monkeypatch):
     monkeypatch.setenv("SANDBOX_DB_PATH", str(db_path))
     monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
     monkeypatch.setenv("OPENAI_MODEL", "gpt-5-mini")
-    monkeypatch.setenv("SLACK_BOT_TOKEN", "xoxb-test-token")
-    monkeypatch.setenv("SLACK_SIGNING_SECRET", "test-signing-secret")
+    monkeypatch.delenv("SLACK_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("SLACK_SIGNING_SECRET", raising=False)
     sys.modules.pop("homestay_sandbox.config", None)
     sys.modules.pop("homestay_sandbox.app", None)
     from homestay_sandbox.app import create_app
@@ -43,6 +43,16 @@ def test_listing_detail_shows_scenario_scripts_and_trace_id(tmp_path, monkeypatc
     assert "Invoice can be issued after check-out on request." in response.text
 
 
+def test_listing_detail_contains_test_bookings_and_policies(tmp_path, monkeypatch):
+    client = build_client(tmp_path, monkeypatch)
+
+    response = client.get("/listing/listing-family-001")
+
+    assert response.status_code == 200
+    assert "Test Bookings" in response.text
+    assert "Policies" in response.text
+
+
 def test_slack_lab_is_available_on_separate_route(tmp_path, monkeypatch):
     client = build_client(tmp_path, monkeypatch)
 
@@ -52,6 +62,27 @@ def test_slack_lab_is_available_on_separate_route(tmp_path, monkeypatch):
     assert response.headers["x-trace-id"]
     assert "Slack Testing Guide" in response.text
     assert "Zhang Lin" in response.text
+
+
+def test_slack_lab_shows_recommended_prompts(tmp_path, monkeypatch):
+    client = build_client(tmp_path, monkeypatch)
+
+    response = client.get("/slack-lab")
+
+    assert response.status_code == 200
+    assert "Recommended prompts" in response.text
+    assert "How should I answer a guest asking for the door code?" in response.text
+
+
+def test_slack_lab_shows_stage_aligned_scenario_for_lihao(tmp_path, monkeypatch):
+    client = build_client(tmp_path, monkeypatch)
+
+    response = client.get("/slack-lab")
+
+    assert response.status_code == 200
+    assert "Li Hao" in response.text
+    assert "Guest reports weak Wi-Fi in the work area" in response.text
+    assert "Request for a late invoice after checkout" not in response.text
 
 
 def test_api_listings_returns_minimal_contract_and_trace_id(tmp_path, monkeypatch):

@@ -18,6 +18,14 @@
         <li>Clear support tone with no fake backend details.</li>
       </ul>
     </div>
+    <div class="lab-note">
+      <h2>Recommended prompts</h2>
+      <ul class="bullet-list">
+        <li>How should I answer a guest asking for the door code?</li>
+        <li>Can I share invoice timing after check-out?</li>
+        <li>What should I say when a guest needs earlier check-in?</li>
+      </ul>
+    </div>
   </aside>
 
   <section class="lab-panels">
@@ -26,7 +34,11 @@
       <div class="card-kicker">{{ row.slack_identity }}</div>
       <h2>{{ row.guest_name }}</h2>
       <p>{{ row.listing_title }}</p>
+      {% if row.scenario_title %}
       <p class="muted">{{ row.scenario_title }}</p>
+      {% else %}
+      <p class="lab-fallback">No active scenario assigned yet.</p>
+      {% endif %}
       <dl class="listing-meta compact">
         <div>
           <dt>Booking</dt>
