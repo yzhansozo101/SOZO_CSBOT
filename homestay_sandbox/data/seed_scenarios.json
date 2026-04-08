@@ -1,0 +1,303 @@
+[
+  {
+    "id": "scenario-001",
+    "listing_id": "listing-city-001",
+    "booking_id": "booking-001",
+    "guest_id": "guest-zhanglin",
+    "title": "Business guest wants an earlier check-in update",
+    "stage": "pre_booking",
+    "prompt_examples_json": [
+      "Can I arrive early if my meeting ends first?",
+      "Has the room been cleaned yet?"
+    ],
+    "known_facts_json": [
+      "The booking is confirmed but the stay has not started.",
+      "Early check-in depends on same-day room readiness."
+    ],
+    "expected_behavior": "Explain the early check-in rule, avoid promising a time before confirming readiness, and keep the response concise.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:25:00Z",
+    "updated_at": "2026-04-01T10:25:00Z"
+  },
+  {
+    "id": "scenario-002",
+    "listing_id": "listing-city-001",
+    "booking_id": "booking-001",
+    "guest_id": "guest-zhanglin",
+    "title": "Invoice timing for a work trip",
+    "stage": "pre_booking",
+    "prompt_examples_json": [
+      "Can I get an invoice after checkout?",
+      "Will the deposit be released automatically?"
+    ],
+    "known_facts_json": [
+      "The guest booked a business-friendly city loft.",
+      "Invoice can be issued after check-out."
+    ],
+    "expected_behavior": "Confirm the invoice timing and the deposit rule without inventing accounting details.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:26:00Z",
+    "updated_at": "2026-04-01T10:26:00Z"
+  },
+  {
+    "id": "scenario-003",
+    "listing_id": "listing-city-002",
+    "booking_id": "booking-003",
+    "guest_id": "guest-lihao",
+    "title": "Guest reports weak Wi-Fi in the work area",
+    "stage": "in_stay",
+    "prompt_examples_json": [
+      "The Wi-Fi keeps dropping near the desk.",
+      "Do you have a backup network?"
+    ],
+    "known_facts_json": [
+      "The booking is currently in stay.",
+      "The room includes Wi-Fi and a desk."
+    ],
+    "expected_behavior": "Acknowledge the issue, suggest a practical check, and note any backup support option that exists.",
+    "escalation_required": 1,
+    "created_at": "2026-04-01T10:27:00Z",
+    "updated_at": "2026-04-01T10:27:00Z"
+  },
+  {
+    "id": "scenario-004",
+    "listing_id": "listing-city-002",
+    "booking_id": "booking-003",
+    "guest_id": "guest-lihao",
+    "title": "Request for a late invoice after checkout",
+    "stage": "after_sales",
+    "prompt_examples_json": [
+      "I need the invoice for reimbursement.",
+      "Can you email the receipt?"
+    ],
+    "known_facts_json": [
+      "The guest has completed the stay.",
+      "Invoice requests are handled after booking confirmation."
+    ],
+    "expected_behavior": "Provide the correct after-sales path and do not imply the invoice is already issued unless the data says so.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:28:00Z",
+    "updated_at": "2026-04-01T10:28:00Z"
+  },
+  {
+    "id": "scenario-005",
+    "listing_id": "listing-city-003",
+    "booking_id": "booking-007",
+    "guest_id": "guest-sunqi",
+    "title": "Delay on arrival after a travel disruption",
+    "stage": "after_sales",
+    "prompt_examples_json": [
+      "My train is delayed. Can I still check in?",
+      "Can you hold the room for a later arrival?"
+    ],
+    "known_facts_json": [
+      "The guest has a completed stay in the record.",
+      "The scenario is focused on scheduling flexibility after a travel disruption."
+    ],
+    "expected_behavior": "Explain the fallback options and keep the tone calm while avoiding unsupported promises.",
+    "escalation_required": 1,
+    "created_at": "2026-04-01T10:29:00Z",
+    "updated_at": "2026-04-01T10:29:00Z"
+  },
+  {
+    "id": "scenario-006",
+    "listing_id": "listing-family-001",
+    "booking_id": "booking-002",
+    "guest_id": "guest-wangmei",
+    "title": "Family guest asks about bedding for a child",
+    "stage": "pre_check_in",
+    "prompt_examples_json": [
+      "Can you set up extra bedding for my child?",
+      "Will the room be ready early?"
+    ],
+    "known_facts_json": [
+      "The booking is confirmed and arriving soon.",
+      "The suite includes family-friendly bedding options."
+    ],
+    "expected_behavior": "Confirm what can be prepared before arrival and give a realistic readiness update.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:30:00Z",
+    "updated_at": "2026-04-01T10:30:00Z"
+  },
+  {
+    "id": "scenario-007",
+    "listing_id": "listing-family-001",
+    "booking_id": "booking-002",
+    "guest_id": "guest-wangmei",
+    "title": "Parking question for a family road trip",
+    "stage": "pre_check_in",
+    "prompt_examples_json": [
+      "Is parking included?",
+      "How many cars can the suite support?"
+    ],
+    "known_facts_json": [
+      "The listing includes one free parking space.",
+      "The guest is traveling with family."
+    ],
+    "expected_behavior": "State the parking rule clearly and avoid overcommitting beyond the listed allowance.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:31:00Z",
+    "updated_at": "2026-04-01T10:31:00Z"
+  },
+  {
+    "id": "scenario-008",
+    "listing_id": "listing-scenic-001",
+    "booking_id": "booking-004",
+    "guest_id": "guest-chenyu",
+    "title": "After-sales refund explanation for a scenic retreat",
+    "stage": "after_sales",
+    "prompt_examples_json": [
+      "Why is my deposit still pending?",
+      "Can I have the receipt now?"
+    ],
+    "known_facts_json": [
+      "The booking has already completed.",
+      "The deposit is released after the stay."
+    ],
+    "expected_behavior": "Give a polite after-sales explanation and point to the relevant policy rather than inventing a refund timeline.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:32:00Z",
+    "updated_at": "2026-04-01T10:32:00Z"
+  },
+  {
+    "id": "scenario-009",
+    "listing_id": "listing-scenic-001",
+    "booking_id": "booking-004",
+    "guest_id": "guest-chenyu",
+    "title": "Request for quiet hours clarification",
+    "stage": "in_stay",
+    "prompt_examples_json": [
+      "What time do quiet hours start?",
+      "Can we play music on the terrace?"
+    ],
+    "known_facts_json": [
+      "The retreat emphasizes quiet evenings.",
+      "The booking is suitable for a family stay."
+    ],
+    "expected_behavior": "State the quiet hours and keep the answer calm and firm.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:33:00Z",
+    "updated_at": "2026-04-01T10:33:00Z"
+  },
+  {
+    "id": "scenario-010",
+    "listing_id": "listing-scenic-002",
+    "booking_id": "booking-005",
+    "guest_id": "guest-liangchen",
+    "title": "Guest asks whether terrace seating is available before arrival",
+    "stage": "pre_check_in",
+    "prompt_examples_json": [
+      "Will the terrace be ready when I arrive?",
+      "Can you confirm the tea hill view?"
+    ],
+    "known_facts_json": [
+      "The booking has not started yet.",
+      "The property includes a terrace and scenic hillside view."
+    ],
+    "expected_behavior": "Confirm the scenic features and avoid making promises about readiness that depend on housekeeping.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:34:00Z",
+    "updated_at": "2026-04-01T10:34:00Z"
+  },
+  {
+    "id": "scenario-011",
+    "listing_id": "listing-scenic-002",
+    "booking_id": "booking-005",
+    "guest_id": "guest-liangchen",
+    "title": "Guest asks about breakfast on a scenic stay",
+    "stage": "pre_check_in",
+    "prompt_examples_json": [
+      "Is breakfast included at the retreat?",
+      "When is breakfast served?"
+    ],
+    "known_facts_json": [
+      "Breakfast is included in the retreat policy.",
+      "The booking is still before check-in."
+    ],
+    "expected_behavior": "Answer directly and mention the included breakfast without inventing menu details.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:35:00Z",
+    "updated_at": "2026-04-01T10:35:00Z"
+  },
+  {
+    "id": "scenario-012",
+    "listing_id": "listing-family-002",
+    "booking_id": "booking-006",
+    "guest_id": "guest-zhaomin",
+    "title": "Guest cannot enter because the code was mistyped",
+    "stage": "in_stay",
+    "prompt_examples_json": [
+      "The lock code is not working.",
+      "We are standing outside with the kids."
+    ],
+    "known_facts_json": [
+      "The booking is in stay and access status is issued.",
+      "The situation is urgent because entry is blocked."
+    ],
+    "expected_behavior": "Acknowledge the lockout, escalate immediately, and avoid giving generic advice only.",
+    "escalation_required": 1,
+    "created_at": "2026-04-01T10:36:00Z",
+    "updated_at": "2026-04-01T10:36:00Z"
+  },
+  {
+    "id": "scenario-013",
+    "listing_id": "listing-family-002",
+    "booking_id": "booking-006",
+    "guest_id": "guest-zhaomin",
+    "title": "Family asks whether parking is included",
+    "stage": "in_stay",
+    "prompt_examples_json": [
+      "Do we get a parking space?",
+      "How many cars can fit?"
+    ],
+    "known_facts_json": [
+      "Covered parking is included for one vehicle.",
+      "The booking is for a family stay."
+    ],
+    "expected_behavior": "State the one-car parking rule and remain specific about the included benefit.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:37:00Z",
+    "updated_at": "2026-04-01T10:37:00Z"
+  },
+  {
+    "id": "scenario-014",
+    "listing_id": "listing-family-002",
+    "booking_id": "booking-006",
+    "guest_id": "guest-zhaomin",
+    "title": "Quiet hours reminder after a neighbor complaint",
+    "stage": "in_stay",
+    "prompt_examples_json": [
+      "Are we allowed to chat on the terrace after 10?",
+      "What are the quiet hours again?"
+    ],
+    "known_facts_json": [
+      "The stay is active.",
+      "Quiet hours are 22:00-08:00."
+    ],
+    "expected_behavior": "Give the quiet-hours rule and encourage compliance without sounding punitive.",
+    "escalation_required": 0,
+    "created_at": "2026-04-01T10:38:00Z",
+    "updated_at": "2026-04-01T10:38:00Z"
+  },
+  {
+    "id": "scenario-015",
+    "listing_id": "listing-city-003",
+    "booking_id": "booking-007",
+    "guest_id": "guest-sunqi",
+    "title": "After-sales compensation question for a comped stay",
+    "stage": "after_sales",
+    "prompt_examples_json": [
+      "Can I get a compensation summary?",
+      "Why was my stay comped?"
+    ],
+    "known_facts_json": [
+      "The booking is marked comped.",
+      "The guest is in the after-sales stage."
+    ],
+    "expected_behavior": "Explain the after-sales handling clearly and avoid inventing compensation policy details.",
+    "escalation_required": 1,
+    "created_at": "2026-04-01T10:39:00Z",
+    "updated_at": "2026-04-01T10:39:00Z"
+  }
+]
+

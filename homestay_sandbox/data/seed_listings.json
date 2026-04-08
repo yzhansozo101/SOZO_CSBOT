@@ -1,0 +1,402 @@
+[
+  {
+    "id": "listing-city-001",
+    "title": "Central Line Studio Loft",
+    "category": "city-short-stay",
+    "city": "Shanghai",
+    "district": "Jing'an",
+    "summary": "Compact city apartment near metro, offices, and late-night food.",
+    "cover_image": "/static/images/listing-city-001.jpg",
+    "gallery_images": [
+      "/static/images/listing-city-001-1.jpg",
+      "/static/images/listing-city-001-2.jpg"
+    ],
+    "tags": ["City Stay", "Metro Access", "Business Trip"],
+    "geo_summary": "3 minutes from the metro and 15 minutes from the Bund by train.",
+    "created_at": "2026-04-01T08:00:00Z",
+    "updated_at": "2026-04-01T08:00:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "11:00",
+      "early_check_in_rule": "Early check-in is available after 13:00 when the room is ready.",
+      "cancellation_rule": "Free cancellation until 3 days before arrival.",
+      "pet_rule": "Pets are not allowed in this city loft.",
+      "breakfast_rule": "Breakfast is not included, but nearby cafes are listed in the welcome note.",
+      "parking_rule": "Street parking is limited and not guaranteed.",
+      "invoice_rule": "Invoice can be issued after check-out on request.",
+      "deposit_rule": "A 500 RMB deposit is authorized before check-in.",
+      "quiet_hours": "22:00-08:00",
+      "created_at": "2026-04-01T08:00:00Z",
+      "updated_at": "2026-04-01T08:00:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-city-001-a",
+        "name": "Studio Queen",
+        "occupancy": 2,
+        "bed_configuration": "1 queen bed",
+        "nightly_price_cents": 78000,
+        "inventory_status": "available",
+        "amenities": ["Wi-Fi", "Washer", "Desk"],
+        "feature_notes": "Best for short business stays.",
+        "created_at": "2026-04-01T08:00:00Z",
+        "updated_at": "2026-04-01T08:00:00Z"
+      },
+      {
+        "id": "room-city-001-b",
+        "name": "Loft Twin",
+        "occupancy": 2,
+        "bed_configuration": "2 twin beds",
+        "nightly_price_cents": 82000,
+        "inventory_status": "limited",
+        "amenities": ["Wi-Fi", "Desk", "City View"],
+        "feature_notes": "Higher floor with a quieter street aspect.",
+        "created_at": "2026-04-01T08:00:00Z",
+        "updated_at": "2026-04-01T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-city-002",
+    "title": "Riverside Metro Flat",
+    "category": "city-short-stay",
+    "city": "Hangzhou",
+    "district": "Shangcheng",
+    "summary": "Bright apartment with river walks and easy transit access.",
+    "cover_image": "/static/images/listing-city-002.jpg",
+    "gallery_images": [
+      "/static/images/listing-city-002-1.jpg",
+      "/static/images/listing-city-002-2.jpg"
+    ],
+    "tags": ["City Stay", "River Walks", "Transit Friendly"],
+    "geo_summary": "Walkable to the river promenade and a major metro interchange.",
+    "created_at": "2026-04-01T08:10:00Z",
+    "updated_at": "2026-04-01T08:10:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "11:00",
+      "early_check_in_rule": "Early check-in can be approved on the day of arrival.",
+      "cancellation_rule": "Free cancellation until 5 days before arrival.",
+      "pet_rule": "Small pets are allowed with advance notice.",
+      "breakfast_rule": "Light breakfast vouchers are provided for stays of 2 nights or more.",
+      "parking_rule": "Paid underground parking is available nearby.",
+      "invoice_rule": "Invoice requests are supported after booking confirmation.",
+      "deposit_rule": "A 300 RMB deposit is authorized before check-in.",
+      "quiet_hours": "22:00-08:00",
+      "created_at": "2026-04-01T08:10:00Z",
+      "updated_at": "2026-04-01T08:10:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-city-002-a",
+        "name": "River Queen",
+        "occupancy": 2,
+        "bed_configuration": "1 queen bed",
+        "nightly_price_cents": 76000,
+        "inventory_status": "available",
+        "amenities": ["Wi-Fi", "Balcony", "Kitchenette"],
+        "feature_notes": "Good balance of comfort and price.",
+        "created_at": "2026-04-01T08:10:00Z",
+        "updated_at": "2026-04-01T08:10:00Z"
+      },
+      {
+        "id": "room-city-002-b",
+        "name": "Riverview Duo",
+        "occupancy": 3,
+        "bed_configuration": "1 queen bed + 1 sofa bed",
+        "nightly_price_cents": 91000,
+        "inventory_status": "limited",
+        "amenities": ["Wi-Fi", "River View", "Washer"],
+        "feature_notes": "Useful for small teams or a couple with a child.",
+        "created_at": "2026-04-01T08:10:00Z",
+        "updated_at": "2026-04-01T08:10:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-city-003",
+    "title": "Suzhou Old Town Miniloft",
+    "category": "city-short-stay",
+    "city": "Suzhou",
+    "district": "Gusu",
+    "summary": "Small heritage-area loft with local snack streets nearby.",
+    "cover_image": "/static/images/listing-city-003.jpg",
+    "gallery_images": [
+      "/static/images/listing-city-003-1.jpg",
+      "/static/images/listing-city-003-2.jpg"
+    ],
+    "tags": ["City Stay", "Heritage Area", "Walkable"],
+    "geo_summary": "In the old town core with good access to attractions and dining.",
+    "created_at": "2026-04-01T08:20:00Z",
+    "updated_at": "2026-04-01T08:20:00Z",
+    "policy": {
+      "check_in_time": "14:30",
+      "check_out_time": "11:00",
+      "early_check_in_rule": "Early check-in depends on same-day turnover and cleaning completion.",
+      "cancellation_rule": "Free cancellation until 4 days before arrival.",
+      "pet_rule": "No pets are permitted because of shared corridors.",
+      "breakfast_rule": "Breakfast is not included.",
+      "parking_rule": "No on-site parking, but public parking is listed in the guide.",
+      "invoice_rule": "Invoice requests should be submitted before check-out.",
+      "deposit_rule": "A 400 RMB deposit is held before arrival.",
+      "quiet_hours": "22:00-08:00",
+      "created_at": "2026-04-01T08:20:00Z",
+      "updated_at": "2026-04-01T08:20:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-city-003-a",
+        "name": "Old Town King",
+        "occupancy": 2,
+        "bed_configuration": "1 king bed",
+        "nightly_price_cents": 73000,
+        "inventory_status": "available",
+        "amenities": ["Wi-Fi", "Desk", "Tea Set"],
+        "feature_notes": "Quietest room in the building.",
+        "created_at": "2026-04-01T08:20:00Z",
+        "updated_at": "2026-04-01T08:20:00Z"
+      },
+      {
+        "id": "room-city-003-b",
+        "name": "Miniloft Twin",
+        "occupancy": 2,
+        "bed_configuration": "2 single beds",
+        "nightly_price_cents": 69000,
+        "inventory_status": "available",
+        "amenities": ["Wi-Fi", "Mini Fridge", "Reading Nook"],
+        "feature_notes": "Simple option for short stopovers.",
+        "created_at": "2026-04-01T08:20:00Z",
+        "updated_at": "2026-04-01T08:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-scenic-001",
+    "title": "Lakeview Pine Retreat",
+    "category": "scenic-retreat",
+    "city": "Hangzhou",
+    "district": "Xihu",
+    "summary": "Quiet retreat near the lake with mountain-view rooms and slower mornings.",
+    "cover_image": "/static/images/listing-scenic-001.jpg",
+    "gallery_images": [
+      "/static/images/listing-scenic-001-1.jpg",
+      "/static/images/listing-scenic-001-2.jpg"
+    ],
+    "tags": ["Scenic Retreat", "Lake View", "Quiet Hours"],
+    "geo_summary": "Set above the lake promenade with forested paths nearby.",
+    "created_at": "2026-04-01T08:30:00Z",
+    "updated_at": "2026-04-01T08:30:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "12:00",
+      "early_check_in_rule": "Early check-in is usually available after 13:00.",
+      "cancellation_rule": "Free cancellation until 7 days before arrival.",
+      "pet_rule": "Well-behaved pets are accepted in designated rooms only.",
+      "breakfast_rule": "Breakfast is included for all overnight stays.",
+      "parking_rule": "Free parking is available on-site.",
+      "invoice_rule": "Invoice can be issued at check-out or emailed later.",
+      "deposit_rule": "A 600 RMB deposit is held before check-in.",
+      "quiet_hours": "21:00-08:00",
+      "created_at": "2026-04-01T08:30:00Z",
+      "updated_at": "2026-04-01T08:30:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-scenic-001-a",
+        "name": "Lakeview King",
+        "occupancy": 2,
+        "bed_configuration": "1 king bed",
+        "nightly_price_cents": 128000,
+        "inventory_status": "available",
+        "amenities": ["Lake View", "Wi-Fi", "Breakfast"],
+        "feature_notes": "Best view in the property.",
+        "created_at": "2026-04-01T08:30:00Z",
+        "updated_at": "2026-04-01T08:30:00Z"
+      },
+      {
+        "id": "room-scenic-001-b",
+        "name": "Garden Twin",
+        "occupancy": 2,
+        "bed_configuration": "2 single beds",
+        "nightly_price_cents": 116000,
+        "inventory_status": "limited",
+        "amenities": ["Garden Access", "Wi-Fi", "Breakfast"],
+        "feature_notes": "A quieter, lower-floor alternative.",
+        "created_at": "2026-04-01T08:30:00Z",
+        "updated_at": "2026-04-01T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-scenic-002",
+    "title": "Misty Glen Terrace",
+    "category": "scenic-retreat",
+    "city": "Anji",
+    "district": "Xiangcun",
+    "summary": "Terrace house overlooking tea hills with a calm, slow-paced service rhythm.",
+    "cover_image": "/static/images/listing-scenic-002.jpg",
+    "gallery_images": [
+      "/static/images/listing-scenic-002-1.jpg",
+      "/static/images/listing-scenic-002-2.jpg"
+    ],
+    "tags": ["Scenic Retreat", "Tea Hills", "Terrace"],
+    "geo_summary": "A hillside stay with walking trails and a tea farm nearby.",
+    "created_at": "2026-04-01T08:40:00Z",
+    "updated_at": "2026-04-01T08:40:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "11:30",
+      "early_check_in_rule": "Early check-in is only possible if housekeeping finishes early.",
+      "cancellation_rule": "Free cancellation until 6 days before arrival.",
+      "pet_rule": "Small pets are allowed in terrace rooms.",
+      "breakfast_rule": "Breakfast is included and served in the shared dining room.",
+      "parking_rule": "Complimentary parking is available near the entrance.",
+      "invoice_rule": "Invoice requests are handled by the host after check-out.",
+      "deposit_rule": "A 500 RMB deposit is authorized before arrival.",
+      "quiet_hours": "21:30-08:00",
+      "created_at": "2026-04-01T08:40:00Z",
+      "updated_at": "2026-04-01T08:40:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-scenic-002-a",
+        "name": "Terrace King",
+        "occupancy": 2,
+        "bed_configuration": "1 king bed",
+        "nightly_price_cents": 122000,
+        "inventory_status": "available",
+        "amenities": ["Terrace", "Wi-Fi", "Breakfast"],
+        "feature_notes": "Private outdoor seating for tea-time.",
+        "created_at": "2026-04-01T08:40:00Z",
+        "updated_at": "2026-04-01T08:40:00Z"
+      },
+      {
+        "id": "room-scenic-002-b",
+        "name": "Hill Twin",
+        "occupancy": 2,
+        "bed_configuration": "2 single beds",
+        "nightly_price_cents": 109000,
+        "inventory_status": "limited",
+        "amenities": ["Hill View", "Wi-Fi", "Breakfast"],
+        "feature_notes": "Nice for friends traveling together.",
+        "created_at": "2026-04-01T08:40:00Z",
+        "updated_at": "2026-04-01T08:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-family-001",
+    "title": "Sunny Family Garden Suite",
+    "category": "family-suite",
+    "city": "Suzhou",
+    "district": "Gusu",
+    "summary": "Family-ready suite with extra bedding, toys, and a small private garden.",
+    "cover_image": "/static/images/listing-family-001.jpg",
+    "gallery_images": [
+      "/static/images/listing-family-001-1.jpg",
+      "/static/images/listing-family-001-2.jpg"
+    ],
+    "tags": ["Family Friendly", "Garden", "Extra Bedding"],
+    "geo_summary": "Central family stay with easy access to parks and grocery stores.",
+    "created_at": "2026-04-01T08:50:00Z",
+    "updated_at": "2026-04-01T08:50:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "11:00",
+      "early_check_in_rule": "Early check-in can be arranged if the room is vacant.",
+      "cancellation_rule": "Free cancellation until 4 days before arrival.",
+      "pet_rule": "One small pet may stay with advance notice.",
+      "breakfast_rule": "Breakfast vouchers are included for children and adults.",
+      "parking_rule": "One free parking space is included.",
+      "invoice_rule": "Invoice can be prepared during the stay.",
+      "deposit_rule": "A 400 RMB deposit is authorized before arrival.",
+      "quiet_hours": "22:00-08:00",
+      "created_at": "2026-04-01T08:50:00Z",
+      "updated_at": "2026-04-01T08:50:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-family-001-a",
+        "name": "Garden Family Suite",
+        "occupancy": 4,
+        "bed_configuration": "1 king bed + 2 single beds",
+        "nightly_price_cents": 148000,
+        "inventory_status": "available",
+        "amenities": ["Garden", "Wi-Fi", "Kids Corner"],
+        "feature_notes": "Designed for families with small children.",
+        "created_at": "2026-04-01T08:50:00Z",
+        "updated_at": "2026-04-01T08:50:00Z"
+      },
+      {
+        "id": "room-family-001-b",
+        "name": "Family Loft",
+        "occupancy": 5,
+        "bed_configuration": "1 king bed + 1 bunk bed",
+        "nightly_price_cents": 159000,
+        "inventory_status": "limited",
+        "amenities": ["Wi-Fi", "Laundry", "Kids Corner"],
+        "feature_notes": "Extra bedding is stored in the hall closet.",
+        "created_at": "2026-04-01T08:50:00Z",
+        "updated_at": "2026-04-01T08:50:00Z"
+      }
+    ]
+  },
+  {
+    "id": "listing-family-002",
+    "title": "Harbor Family Terrace",
+    "category": "family-suite",
+    "city": "Xiamen",
+    "district": "Siming",
+    "summary": "Spacious coastal suite with a terrace, family dining table, and flexible bedding.",
+    "cover_image": "/static/images/listing-family-002.jpg",
+    "gallery_images": [
+      "/static/images/listing-family-002-1.jpg",
+      "/static/images/listing-family-002-2.jpg"
+    ],
+    "tags": ["Family Friendly", "Terrace", "Coastal"],
+    "geo_summary": "A few blocks from the waterfront and a short drive to the island ferry.",
+    "created_at": "2026-04-01T09:00:00Z",
+    "updated_at": "2026-04-01T09:00:00Z",
+    "policy": {
+      "check_in_time": "15:00",
+      "check_out_time": "11:00",
+      "early_check_in_rule": "Early check-in is possible when no same-day checkout exists.",
+      "cancellation_rule": "Free cancellation until 5 days before arrival.",
+      "pet_rule": "Pets are allowed only on the terrace level.",
+      "breakfast_rule": "Breakfast can be added for an extra fee.",
+      "parking_rule": "Covered parking is included for one vehicle.",
+      "invoice_rule": "Invoice requests are accepted after booking confirmation.",
+      "deposit_rule": "A 500 RMB deposit is authorized before check-in.",
+      "quiet_hours": "22:00-08:00",
+      "created_at": "2026-04-01T09:00:00Z",
+      "updated_at": "2026-04-01T09:00:00Z"
+    },
+    "room_types": [
+      {
+        "id": "room-family-002-a",
+        "name": "Harbor Terrace Suite",
+        "occupancy": 4,
+        "bed_configuration": "1 king bed + 2 single beds",
+        "nightly_price_cents": 152000,
+        "inventory_status": "available",
+        "amenities": ["Terrace", "Wi-Fi", "Family Table"],
+        "feature_notes": "Best for longer family stays.",
+        "created_at": "2026-04-01T09:00:00Z",
+        "updated_at": "2026-04-01T09:00:00Z"
+      },
+      {
+        "id": "room-family-002-b",
+        "name": "Coastal Bunk Room",
+        "occupancy": 4,
+        "bed_configuration": "1 queen bed + 1 bunk bed",
+        "nightly_price_cents": 139000,
+        "inventory_status": "limited",
+        "amenities": ["Wi-Fi", "Bunk Bed", "Laundry"],
+        "feature_notes": "Good for mixed-age family groups.",
+        "created_at": "2026-04-01T09:00:00Z",
+        "updated_at": "2026-04-01T09:00:00Z"
+      }
+    ]
+  }
+]
+
